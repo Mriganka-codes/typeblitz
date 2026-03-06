@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Test your typing speed with random words. Track WPM, accuracy, and improve your skills." />
+  <title>TypeBlitz — Typing Speed Test</title>
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- Animated background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="app">
+    <!-- Header -->
+    <header id="header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <h1>Type<span class="accent">Blitz</span></h1>
+      </div>
+      <p class="tagline">How fast can you type?</p>
+    </header>
+
+    <!-- Stats Bar -->
+    <div id="stats-bar" class="stats-bar">
+      <div class="stat-card" id="stat-timer">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timer">60</span>
+        <span class="stat-unit">sec</span>
+      </div>
+      <div class="stat-card" id="stat-wpm">
+        <span class="stat-label">WPM</span>
+        <span class="stat-value" id="wpm">0</span>
+      </div>
+      <div class="stat-card" id="stat-accuracy">
+        <span class="stat-label">Accuracy</span>
+        <span class="stat-value" id="accuracy">100</span>
+        <span class="stat-unit">%</span>
+      </div>
+      <div class="stat-card" id="stat-correct">
+        <span class="stat-label">Correct</span>
+        <span class="stat-value" id="correct-words">0</span>
+      </div>
+    </div>
+
+    <!-- Sentence Display -->
+    <div id="sentence-display" class="sentence-display">
+      <div id="words-container" class="words-container"></div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <input
+        type="text"
+        id="typing-input"
+        class="typing-input"
+        placeholder="Start typing to begin..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="restart-btn" class="btn btn-primary">
+        <span class="btn-icon">↻</span> Restart
+      </button>
+      <div class="duration-picker">
+        <button class="btn btn-duration active" data-duration="30">30s</button>
+        <button class="btn btn-duration" data-duration="60">60s</button>
+        <button class="btn btn-duration" data-duration="120">120s</button>
+      </div>
+    </div>
+
+    <!-- Countdown Overlay -->
+    <div id="countdown-overlay" class="countdown-overlay hidden">
+      <span id="countdown-number" class="countdown-number">3</span>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-overlay" class="results-overlay hidden">
+      <div class="results-modal">
+        <div class="results-header">
+          <span class="results-emoji">🏆</span>
+          <h2>Test Complete!</h2>
+        </div>
+        <div class="results-grid">
+          <div class="result-item result-wpm">
+            <span class="result-value" id="result-wpm">0</span>
+            <span class="result-label">WPM</span>
+          </div>
+          <div class="result-item result-accuracy">
+            <span class="result-value" id="result-accuracy">0</span>
+            <span class="result-label">Accuracy</span>
+          </div>
+          <div class="result-item result-correct">
+            <span class="result-value" id="result-correct">0</span>
+            <span class="result-label">Correct Words</span>
+          </div>
+          <div class="result-item result-wrong">
+            <span class="result-value" id="result-wrong">0</span>
+            <span class="result-label">Wrong Words</span>
+          </div>
+          <div class="result-item result-chars">
+            <span class="result-value" id="result-chars">0</span>
+            <span class="result-label">Characters</span>
+          </div>
+          <div class="result-item result-time">
+            <span class="result-value" id="result-time">60</span>
+            <span class="result-label">Seconds</span>
+          </div>
+        </div>
+        <button id="try-again-btn" class="btn btn-primary btn-large">
+          <span class="btn-icon">⚡</span> Try Again
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>Press <kbd>Tab</kbd> + <kbd>Enter</kbd> to restart quickly</p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
