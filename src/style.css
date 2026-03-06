@@ -439,50 +439,6 @@ header {
   box-shadow: 0 2px 8px var(--accent-glow);
 }
 
-/* ---------- Countdown Overlay ---------- */
-.countdown-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(12px);
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.countdown-overlay.hidden {
-  display: none;
-}
-
-.countdown-number {
-  font-family: var(--font-mono);
-  font-size: 8rem;
-  font-weight: 900;
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: countdownPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  text-shadow: none;
-  filter: drop-shadow(0 0 40px var(--accent-glow));
-}
-
-@keyframes countdownPop {
-  0%   { opacity: 0; transform: scale(0.3); }
-  40%  { opacity: 1; transform: scale(1.15); }
-  70%  { transform: scale(0.95); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-.countdown-number.fade-out {
-  animation: countdownFade 0.25s ease forwards;
-}
-
-@keyframes countdownFade {
-  to { opacity: 0; transform: scale(1.5); }
-}
-
 /* ---------- Results Modal ---------- */
 .results-overlay {
   position: fixed;

@@ -72,7 +72,6 @@ let incorrectWords = 0;
 let totalCharsTyped = 0;
 let isTestActive = false;
 let isTestFinished = false;
-let isCountingDown = false;
 let timerInterval = null;
 let timeLeft = testDuration;
 let startTime = null;
@@ -87,8 +86,6 @@ const correctDisplay   = document.getElementById('correct-words');
 const restartBtn       = document.getElementById('restart-btn');
 const tryAgainBtn      = document.getElementById('try-again-btn');
 const resultsOverlay   = document.getElementById('results-overlay');
-const countdownOverlay = document.getElementById('countdown-overlay');
-const countdownNumber  = document.getElementById('countdown-number');
 const statTimer        = document.getElementById('stat-timer');
 const durationBtns     = document.querySelectorAll('.btn-duration');
 
@@ -135,41 +132,6 @@ function renderWords() {
   }
 }
 
-// ─── Countdown ──────────────────────────────────────────────────────
-function runCountdown() {
-  return new Promise((resolve) => {
-    isCountingDown = true;
-    typingInput.disabled = true;
-    countdownOverlay.classList.remove('hidden');
-
-    const steps = ['3', '2', '1', 'GO!'];
-    let i = 0;
-
-    function showNext() {
-      if (i >= steps.length) {
-        countdownOverlay.classList.add('hidden');
-        isCountingDown = false;
-        typingInput.disabled = false;
-        typingInput.focus();
-        resolve();
-        return;
-      }
-      // Reset animation by re-creating the element content
-      countdownNumber.classList.remove('fade-out');
-      countdownNumber.textContent = steps[i];
-      // Force reflow to restart animation
-      void countdownNumber.offsetWidth;
-      countdownNumber.style.animation = 'none';
-      void countdownNumber.offsetWidth;
-      countdownNumber.style.animation = '';
-
-      i++;
-      setTimeout(showNext, 700);
-    }
-
-    showNext();
-  });
-}
 
 // ─── Start Test ─────────────────────────────────────────────────────
 function startTest() {
@@ -251,20 +213,11 @@ function scrollToCurrentWord() {
 
 // ─── Handle Typing ──────────────────────────────────────────────────
 function handleInput(e) {
-  if (isTestFinished || isCountingDown) return;
+  if (isTestFinished) return;
 
-  // Start countdown + timer on first keypress
+  // Start timer on first keypress
   if (!isTestActive) {
-    // Save the first typed value, clear input, run countdown, then restore & start
-    const firstValue = typingInput.value;
-    typingInput.value = '';
-    runCountdown().then(() => {
-      typingInput.value = firstValue;
-      startTest();
-      // Re-trigger input handling with the restored value
-      handleInput(null);
-    });
-    return;
+    startTest();
   }
 
   const inputValue = typingInput.value;
